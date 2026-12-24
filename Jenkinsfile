@@ -20,9 +20,9 @@ pipeline {
         stage('Deploy to Nginx Server') {
             steps {
                 echo 'Deploying to Nginx web server...'
-                sshagent(credentials: ['nginx-server-key']) {
+                withCredentials([sshUserPrivateKey(credentialsId: 'nginx-server-key', keyFileVariable: 'SSH_KEY')]) {
                     sh '''
-                        scp -o StrictHostKeyChecking=no index.html ${NGINX_USER}@${NGINX_SERVER}:${DEPLOY_PATH}/index.html
+                        scp -o StrictHostKeyChecking=no -i $SSH_KEY index.html ${NGINX_USER}@${NGINX_SERVER}:${DEPLOY_PATH}/index.html
                     '''
                 }
             }
