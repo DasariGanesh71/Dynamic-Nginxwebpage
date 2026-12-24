@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NexByte Academy – DevOps Class by Ganesh</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #0f0f1a;
+      color: #e0e0e0;
+      min-height: 100vh;
+    }
+
+    /* ── NAV ── */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 60px;
+      background: rgba(255,255,255,0.03);
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+      position: sticky;
+      top: 0;
+      backdrop-filter: blur(10px);
+      z-index: 100;
+    }
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #fff;
+    }
+    .logo span { color: #7c3aed; }
+    nav ul { list-style: none; display: flex; gap: 30px; }
+    nav ul a {
+      color: #aaa;
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+    nav ul a:hover { color: #fff; }
+
+    /* ── HERO ── */
+    .hero {
+      text-align: center;
+      padding: 100px 20px 80px;
+      background: radial-gradient(ellipse at 50% 0%, rgba(124,58,237,0.25) 0%, transparent 70%);
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(124,58,237,0.2);
+      border: 1px solid rgba(124,58,237,0.5);
+      color: #a78bfa;
+      padding: 6px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      margin-bottom: 24px;
+      letter-spacing: 0.05em;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.8rem);
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+    .hero h1 span {
+      background: linear-gradient(90deg, #7c3aed, #06b6d4);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      font-size: 1.15rem;
+      color: #9ca3af;
+      max-width: 600px;
+      margin: 0 auto 40px;
+      line-height: 1.7;
+    }
+    .hero-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .btn-primary {
+      background: linear-gradient(135deg, #7c3aed, #4f46e5);
+      color: #fff;
+      padding: 14px 32px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+    .btn-primary:hover { opacity: 0.85; transform: translateY(-2px); }
+    .btn-outline {
+      border: 1px solid rgba(255,255,255,0.2);
+      color: #fff;
+      padding: 14px 32px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: background 0.2s;
+    }
+    .btn-outline:hover { background: rgba(255,255,255,0.07); }
+
+    /* ── STATS ── */
+    .stats {
+      display: flex;
+      justify-content: center;
+      gap: 60px;
+      flex-wrap: wrap;
+      padding: 50px 20px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .stat h2 { font-size: 2.2rem; font-weight: 800; color: #fff; text-align: center; }
+    .stat p  { color: #6b7280; font-size: 0.9rem; text-align: center; margin-top: 4px; }
+
+    /* ── COURSES ── */
+    .courses { padding: 80px 60px; max-width: 1200px; margin: 0 auto; }
+    .section-label {
+      text-align: center;
+      color: #7c3aed;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-size: 0.85rem;
+      margin-bottom: 12px;
+    }
+    .courses h2 {
+      text-align: center;
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 50px;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+    .card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px;
+      padding: 32px 28px;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(124,58,237,0.5);
+    }
+    .card-icon {
+      width: 52px; height: 52px;
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem;
+      margin-bottom: 20px;
+    }
+    .card h3 { font-size: 1.15rem; font-weight: 700; color: #fff; margin-bottom: 10px; }
+    .card p  { font-size: 0.9rem; color: #6b7280; line-height: 1.6; margin-bottom: 20px; }
+    .card-meta {
+      display: flex; gap: 16px;
+      font-size: 0.8rem; color: #9ca3af;
+    }
+    .card-meta span { display: flex; align-items: center; gap: 5px; }
+    .tag {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    /* ── INSTRUCTOR ── */
+    .instructor {
+      background: rgba(124,58,237,0.08);
+      border-top: 1px solid rgba(124,58,237,0.2);
+      border-bottom: 1px solid rgba(124,58,237,0.2);
+      padding: 80px 60px;
+      text-align: center;
+    }
+    .instructor h2 { font-size: 2rem; font-weight: 800; color: #fff; margin-bottom: 16px; }
+    .instructor p  { color: #9ca3af; max-width: 580px; margin: 0 auto 30px; line-height: 1.7; }
+    .avatar {
+      width: 90px; height: 90px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #7c3aed, #06b6d4);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2.2rem; font-weight: 800; color: #fff;
+      margin: 0 auto 20px;
+    }
+
+    /* ── PIPELINE DEMO ── */
+    .pipeline-section {
+      padding: 80px 60px;
+      max-width: 900px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .pipeline-section h2 { font-size: 2rem; font-weight: 800; color: #fff; margin-bottom: 12px; }
+    .pipeline-section p  { color: #9ca3af; margin-bottom: 40px; }
+    .pipeline {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .pipe-step {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 10px;
+      padding: 14px 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #e0e0e0;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .pipe-step .dot {
+      width: 8px; height: 8px; border-radius: 50%;
+    }
+    .arrow { color: #4b5563; font-size: 1.2rem; }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 40px 20px;
+      color: #4b5563;
+      font-size: 0.85rem;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+    footer span { color: #7c3aed; }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="logo">Nex<span>Byte</span></div>
+    <ul>
+      <li><a href="#">Courses</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="badge">🚀 Live CI/CD Demo — Powered by Jenkins</div>
+    <h1>Learn <span>DevOps, Cloud &amp;<br/>Data Science</span> the Real Way</h1>
+    <p>
+      Hands-on training by <strong style="color:#fff">Ganesh</strong>, powered by NexByte.
+      Build, deploy, and automate real-world projects from day one.
+    </p>
+    <div class="hero-btns">
+      <a href="#courses" class="btn-primary">Explore Courses</a>
+      <a href="#pipeline" class="btn-outline">See the Pipeline</a>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="stat"><h2>500+</h2><p>Students Trained</p></div>
+    <div class="stat"><h2>4</h2><p>Expert Courses</p></div>
+    <div class="stat"><h2>100%</h2><p>Hands-on Projects</p></div>
+    <div class="stat"><h2>24/7</h2><p>Lab Access</p></div>
+  </div>
+
+  <!-- COURSES -->
+  <section class="courses" id="courses">
+    <p class="section-label">What We Teach</p>
+    <h2>Our Courses</h2>
+    <div class="cards">
+
+      <div class="card">
+        <div class="card-icon" style="background:rgba(124,58,237,0.15);">⚙️</div>
+        <span class="tag" style="background:rgba(124,58,237,0.15);color:#a78bfa;">Most Popular</span>
+        <h3>DevOps Engineering</h3>
+        <p>Master CI/CD pipelines, Jenkins, Docker, Kubernetes, Terraform, and Git workflows used in real production environments.</p>
+        <div class="card-meta">
+          <span>⏱ 8 Weeks</span>
+          <span>🛠 Hands-on Labs</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-icon" style="background:rgba(6,182,212,0.15);">☁️</div>
+        <span class="tag" style="background:rgba(6,182,212,0.15);color:#22d3ee;">In Demand</span>
+        <h3>Cloud Computing (AWS)</h3>
+        <p>EC2, S3, VPC, IAM, Lambda, RDS and more. Get hands-on with real AWS infrastructure and prepare for certifications.</p>
+        <div class="card-meta">
+          <span>⏱ 6 Weeks</span>
+          <span>☁️ AWS Labs</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-icon" style="background:rgba(16,185,129,0.15);">📊</div>
+        <span class="tag" style="background:rgba(16,185,129,0.15);color:#34d399;">New Batch</span>
+        <h3>Data Science</h3>
+        <p>Python, Pandas, Machine Learning, and data visualization. Build end-to-end ML pipelines and real data projects.</p>
+        <div class="card-meta">
+          <span>⏱ 10 Weeks</span>
+          <span>🐍 Python Projects</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-icon" style="background:rgba(245,158,11,0.15);">🐳</div>
+        <span class="tag" style="background:rgba(245,158,11,0.15);color:#fbbf24;">Advanced</span>
+        <h3>Docker &amp; Kubernetes</h3>
+        <p>Containerize applications, manage clusters, write Helm charts, and deploy microservices at scale on Kubernetes.</p>
+        <div class="card-meta">
+          <span>⏱ 5 Weeks</span>
+          <span>🐳 Container Labs</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- INSTRUCTOR -->
+  <section class="instructor">
+    <div class="avatar">G</div>
+    <h2>Taught by Ganesh</h2>
+    <p>
+      Industry practitioner with real-world DevOps and Cloud experience.
+      Every concept is taught with live demos, real servers, and actual pipelines — not just slides.
+    </p>
+    <a href="#" class="btn-primary">Meet the Instructor</a>
+  </section>
+
+  <!-- PIPELINE DEMO -->
+  <section class="pipeline-section" id="pipeline">
+    <h2>🔁 How the CI/CD Pipeline Works</h2>
+    <p>This very page was deployed automatically through this pipeline. Every push to GitHub triggers it.</p>
+    <div class="pipeline">
+      <div class="pipe-step"><span class="dot" style="background:#7c3aed"></span>Code Change</div>
+      <span class="arrow">→</span>
+      <div class="pipe-step"><span class="dot" style="background:#06b6d4"></span>Git Push</div>
+      <span class="arrow">→</span>
+      <div class="pipe-step"><span class="dot" style="background:#f59e0b"></span>GitHub Webhook</div>
+      <span class="arrow">→</span>
+      <div class="pipe-step"><span class="dot" style="background:#10b981"></span>Jenkins Build</div>
+      <span class="arrow">→</span>
+      <div class="pipe-step"><span class="dot" style="background:#ef4444"></span>Deploy to Nginx</div>
+      <span class="arrow">→</span>
+      <div class="pipe-step"><span class="dot" style="background:#22d3ee"></span>Live 🎉</div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2024 <span>NexByte</span> · DevOps Class by Ganesh · All rights reserved.</p>
+    <p style="margin-top:8px;">Deployed automatically via Jenkins CI/CD Pipeline</p>
+  </footer>
+
+</body>
+</html>
